@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: dragonswap-sei-indexer
+description: DragonSwap DEX Indexer on SEI Network
+
+contracts:
+  - name: Factory
+    handler: src/EventHandlers.ts
+    events:
+      - event: "PairCreated(address indexed token0, address indexed token1, address pair, uint256)"
+  - name: Pair
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Mint(address indexed sender, uint256 amount0, uint256 amount1)"
+      - event: "Burn(address indexed sender, uint256 amount0, uint256 amount1, address indexed to)"
+      - event: "Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)"
+      - event: "Transfer(address indexed from, address indexed to, uint256 value)"
+      - event: "Sync(uint112 reserve0, uint112 reserve1)"
+
+chains:
+  - id: 1329
+    start_block: 79362600
+    rpc_config:
+      url: https://evm-rpc.sei-apis.com
+    contracts:
+      - name: Factory
+        address:
+          - 0x71f6b49ae1558357bBb5A6074f1143c46cBcA03d
+      - name: Pair
+        # No address - dynamically registered via contractRegister
+
+address_format: lowercase

@@ -1,0 +1,64 @@
+# Factory Events
+type PairCreatedEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  token0: String!
+  token1: String!
+  pair: String!
+  pairIndex: BigInt!
+}
+
+# Pair Events
+type MintEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  pair_id: String!
+  sender: String!
+  amount0: BigInt!
+  amount1: BigInt!
+}
+
+type BurnEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  pair_id: String!
+  sender: String!
+  amount0: BigInt!
+  amount1: BigInt!
+  to: String!
+}
+
+type SwapEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  pair_id: String!
+  sender: String!
+  amount0In: BigInt!
+  amount1In: BigInt!
+  amount0Out: BigInt!
+  amount1Out: BigInt!
+  to: String!
+}
+
+type TransferEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  pair_id: String!
+  from: String!
+  to: String!
+  value: BigInt!
+}
+
+type SyncEvent {
+  id: ID!
+  block_number: Int!
+  timestamp: Int!
+  pair_id: String!
+  reserve0: BigInt!
+  reserve1: BigInt!
+}
